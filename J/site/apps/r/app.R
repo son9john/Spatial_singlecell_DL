@@ -170,6 +170,19 @@ body { background: #F5F6F8; }
 .jx-pill-opp { background: #FDE2DF; color: #9F2A1E; }
 .jx-pill-reg { background: #D7F5E1; color: #0B6B2E; }
 .jx-small { font-size: .85rem; color: var(--jx-muted); }
+.jx-cosmx { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center; gap: clamp(1rem, 3vw, 3rem); width: 100%; max-width: 68rem; margin-inline: auto; }
+.jx-cosmx h2 { color: var(--jx-ink); font-size: 1.4rem; font-weight: 650; line-height: 1.25; }
+.jx-cosmx table { width: 100%; font-size: .93rem; font-variant-numeric: tabular-nums; margin-bottom: 1rem; }
+.jx-cosmx caption { caption-side: top; color: #374151; font-weight: 600; }
+.jx-cosmx :is(th, td) { text-align: right; vertical-align: bottom; padding: .5rem .35rem; border-bottom: 1px solid var(--jx-line); }
+.jx-cosmx th:first-child { text-align: left; }
+.jx-cosmx td:last-child { color: #075F5B; background: #E7F4F2; font-weight: 700; }
+.jx-cosmx figure { margin: 0 auto; max-width: 30rem; }
+.jx-cosmx img { display: block; width: 100%; height: auto; border: 1px solid var(--jx-line); border-radius: .5rem; }
+.jx-cosmx .jx-small { color: #4B5563; margin: .65rem 0 0; }
+@media (max-width: 820px) { .jx-cosmx { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 420px) { .jx-cosmx table { font-size: .82rem; } .jx-cosmx :is(th, td) { padding-inline: .18rem; } }
 .jx-methods { background: #fff; border: 1px solid var(--jx-line); border-radius: 10px; padding: 14px; font-size: .95rem; }
 .bslib-value-box .value-box-title { font-size: .85rem; }
 "
@@ -304,12 +317,50 @@ help_panel <- nav_panel(
        tags$p(class = "jx-small", "Example data: 10x Genomics, Mouse Brain Serial Section 1 (Sagittal-Anterior), Visium, CC BY 4.0."))
 )
 
+# Static companion to the benchmark page. Reading it never starts an analysis.
+cosmx_panel <- nav_panel(
+  title = "CosMx", value = "cosmx",
+  card(card_header("CosMx · SCP2640 · Saved benchmark"), HTML('
+<section class="jx-cosmx" aria-labelledby="jx-cosmx-title">
+  <div>
+    <h2 id="jx-cosmx-title">Which model best ranks cell-type boundaries?</h2>
+    <p>These saved results come from 100 ovarian cancer tissue fields across 58 donors, held out one at a time.
+      They do not use your data. No upload is needed.</p>
+    <p>A boundary connects neighboring cells with different labels. Adding Jetwork to the expression
+      gradient gave the highest average precision (AP) under both annotations.</p>
+    <table>
+      <caption>Boundary AP, averaged equally across donors</caption>
+      <thead><tr><th scope="col">Cell labels</th><th scope="col">Gradient</th><th scope="col">Gradient + Jetwork</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Deposited</th><td>0.575</td><td>0.753</td></tr>
+        <tr><th scope="row">B4</th><td>0.554</td><td>0.725</td></tr>
+      </tbody>
+    </table>
+    <p><strong>AUROC had a different leader.</strong> Gradient + coexpression-only walk scored
+      0.840 with deposited labels and 0.835 with B4.</p>
+    <p>B4 uses alternative labels on the same cohort. This is a sensitivity check, not independent validation.</p>
+    <a class="btn btn-primary" href="https://son9john.github.io/Spatial_singlecell_DL/assets/cosmx/index.html" target="_blank" rel="noopener noreferrer"
+       aria-describedby="jx-cosmx-fields">Explore the results and maps ↗</a>
+    <p class="jx-small" id="jx-cosmx-fields">The linked maps show two selected fields that favor Jetwork alone over
+      Gradient alone. The table above covers the full cohort.</p>
+  </div>
+  <figure>
+    <a href="https://son9john.github.io/Spatial_singlecell_DL/assets/cosmx/boundary-performance.png" target="_blank" rel="noopener noreferrer">
+      <img src="https://son9john.github.io/Spatial_singlecell_DL/assets/cosmx/boundary-performance.png" width="2879" height="3022" loading="lazy" referrerpolicy="no-referrer" decoding="async"
+           alt="Open full-size chart: boundary AUROC and AP for 15 models, with 95% bootstrap intervals for the gains from adding Jetwork.">
+    </a>
+    <figcaption class="jx-small">All 15 models and paired gains. Select the chart to open the full-size PNG.</figcaption>
+  </figure>
+</section>
+'))
+)
+
 ui <- page_navbar(
   title = tags$span(tags$b("juxtaposed"), tags$span(style = "opacity:.7; font-weight:400; margin-left:8px;", "the juxtaposition index J")),
   id = "nav", fillable = FALSE, bg = "#111827",
   header = tags$head(tags$style(HTML(css)),
                      tags$script(type = "module", HTML(paste0(H5JS, "\nwirePicker('jx_picker', 'upload', 'jx_status');\n")))),
-  load_panel, analyze_panel, results_panel, coloc_panel, export_panel, help_panel,
+  load_panel, analyze_panel, results_panel, coloc_panel, export_panel, help_panel, cosmx_panel,
   nav_spacer(),
   nav_item(tags$a(href = "https://son9john.github.io/Spatial_singlecell_DL/vignette/seurat_juxtaposition.html",
                   target = "_blank", icon("book"), "Seurat vignette"))
