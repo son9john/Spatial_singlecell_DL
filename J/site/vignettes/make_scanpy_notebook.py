@@ -406,6 +406,41 @@ code("""
 sc.logging.print_header()
 """)
 
+md("""
+## 12. CosMx ovarian cancer: ranking cell-type boundaries
+
+We asked whether a model could rank edges joining different cell types in high-grade serous ovarian cancer.
+This **retrospective CosMx analysis** (SCP2640) is separate from the Visium mouse brain walkthrough.
+
+**Evaluation.** We held out one donor at a time across 100 fields from 58 donors. In each fold, we selected
+the 512-gene panel and fitted networks and models on the other 57 donors. We treated an edge in a six-nearest-neighbour
+graph as a boundary if its cell-type labels differed. We averaged field scores within each donor, then
+weighted donors equally.
+
+| Model | AP (deposited) | AP (B4) | AUROC (deposited) | AUROC (B4) |
+|:---|---:|---:|---:|---:|
+| Gradient | 0.575 | 0.554 | 0.710 | 0.715 |
+| Gradient + Jetwork | **0.753** | **0.725** | 0.798 | 0.795 |
+| Gradient + coexpression-only network | 0.699 | 0.676 | **0.840** | **0.835** |
+
+Adding Jetwork to the expression gradient gave the **highest average precision (AP)** under both annotations.
+The gradient plus a coexpression-only network had the highest area under the receiver operating characteristic
+curve (AUROC).
+
+**Compare models within a column.** The deposited labels are the study authors’ annotations. B4 uses
+cohort-wide clustering and donor information to relabel the same cells. It tests sensitivity to label choice
+and does not provide independent validation.
+
+[Compare two selected fields and read the benchmark methods](../assets/cosmx/index.html).
+The two fields were chosen to illustrate where Jetwork alone outperformed the gradient. The table reports
+cohort means, not the scores of those two fields.
+
+![CosMx scores across 58 donors. Gradient plus Jetwork leads on AP; gradient plus the coexpression-only network leads on AUROC.](../assets/cosmx/boundary-performance.png)
+
+*CosMx boundary models.* Panel a shows donor-averaged scores. Panel b shows gains over the gradient alone
+with 95% intervals from 4,000 paired donor bootstrap resamples without refitting.
+""")
+
 nb = {"cells": CELLS, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
                                    "language_info": {"name": "python"}},
       "nbformat": 4, "nbformat_minor": 5}
