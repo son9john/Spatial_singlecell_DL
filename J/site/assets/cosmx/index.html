@@ -27,8 +27,6 @@
   nav, footer { color: var(--muted); font-size: .95rem; }
   nav { border-bottom: 1px solid #777; padding-bottom: 8px; }
   nav a { margin-right: auto; }
-  nav label { margin: 0; }
-  nav label[hidden] { display: none; }
   header { padding: 26px 0 18px; }
   h1 { font-size: clamp(1.8rem, 3vw, 2.25rem); line-height: 1.15; text-align: center; }
   header p { margin-top: 16px; }
@@ -104,7 +102,6 @@
     .matrix th, .matrix td { padding: 8px 6px; }
     .section-top a, summary { margin-inline-start: var(--indent); }
     .numbers { font-size: 12px; }
-    .no-numbers { --indent: 0px; }
   }
   @media (max-width: 560px) {
     nav, footer { font-size: .85rem; gap: 6px 12px; }
@@ -145,7 +142,6 @@
   <nav aria-label="Example navigation">
     <a href="../../index.html#jetwork">← juxtaposed / Jetwork</a>
     <span>CosMx, SCP2640</span>
-    <label hidden><input type="checkbox" id="line-toggle" checked>Line numbers</label>
   </nav>
   <header>
     <h1>Jetwork in ovarian cancer tissue</h1>
@@ -255,7 +251,6 @@
 </main>
 <script>
 (() => {
-  const toggle = document.getElementById("line-toggle");
   const main = document.querySelector("main");
   const blocks = [...main.querySelectorAll("p, h2")];
   // Measure text fragments after wrapping. Bold spans can add duplicate rectangles on the same line.
@@ -277,8 +272,7 @@
     return centers.sort((a, b) => a - b);
   }
   function numberLines() {
-    main.classList.toggle("no-numbers", !toggle.checked);
-    const layout = blocks.map(b => toggle.checked && !b.closest("details:not([open])") &&
+    const layout = blocks.map(b => !b.closest("details:not([open])") &&
       b.getClientRects().length ? lineCenters(b) : []);
     let line = 1;
     blocks.forEach((block, index) => {
@@ -300,7 +294,6 @@
     gutter.setAttribute("aria-hidden", "true");
     block.append(gutter);
   }
-  toggle.parentElement.hidden = false;
   numberLines();
   main.addEventListener("change", numberLines);
   main.addEventListener("toggle", numberLines, true);
