@@ -43,6 +43,20 @@ In human cortex, CST3 and PPP3CA gave **J₁ = +0.052** across section 151507 bu
 
 For opposing transitions, score all eligible pairs at a common scale and sort by decreasing boundary J. Compare the strongest local contributions with histology or independent annotations. The spectral sign-flip test assesses pair-level evidence. For shared neighborhoods, use **regional J**, a descriptive score without a p-value.
 
+## From J to Jetwork in CosMx
+
+Rank gene pairs by boundary J, then use the network to rank neighboring cells. We asked which neighbors had different cell-type annotations in 100 fields from 58 ovarian cancer donors (SCP2640).
+
+| Boundary model | AUROC |
+|---|---:|
+| Jetwork v2 with four network scores | 0.8949 |
+| 75% network and 25% expression clusters | **0.9227** |
+| 20% network and 80% biological markers | **0.9605** |
+
+The two combinations start from the same network. The marker model alone scored 0.9568. We compared the weights on this cohort. These exploratory results measure boundary ranking, not cell classification accuracy.
+
+[Methods and results](https://son9john.github.io/Spatial_singlecell_DL/assets/cosmx/index.html#results) · [한국어 설명](https://son9john.github.io/Spatial_singlecell_DL/assets/cosmx/index.html?lang=ko#results) · [Supplementary comparison](site/assets/cosmx/supplement.html)
+
 ## Contents
 
 | Folder | What it holds |

@@ -85,13 +85,17 @@
   .tissue img {display:block;width:100%;height:auto;margin-top:-47.3%}
   .tissue figcaption{margin-top:10px}
   @media(max-width:520px){main{padding-top:18px}.story-nav{gap:10px;font-size:.8rem;margin-bottom:22px}.story-nav button,.presets button{font-size:.8rem;padding:6px}.signs{gap:12px}.metrics{font-size:.76rem}.grid{min-width:0}article p,article dd{font-size:1rem}}
-</style>
+#jetwork:lang(en) [lang=ko],#jetwork:lang(ko) [lang=en]{display:none}
+  #jetwork [lang=ko]{word-break:keep-all;overflow-wrap:anywhere}
+  #jetwork .readout{font-variant-numeric:tabular-nums;margin:16px 0;padding:12px 0;border-block:1px solid var(--line)}
+  </style>
 </head>
 <body>
 <main>
   <nav class="story-nav" aria-label="Quick links">
     <a href="#apps">R &amp; Python apps</a>
     <a href="#jetwork">Jetwork</a>
+    <a id="cosmxJump" href="assets/cosmx/index.html#results">CosMx results</a>
     <a href="https://doi.org/10.64898/2026.12.07.772129">bioRxiv ↗</a>
     <button id="language" type="button" lang="ko">한국어로 읽기</button>
   </nav>
@@ -181,9 +185,18 @@
   </div>
 
   <section class="jetwork" id="jetwork" aria-labelledby="jetwork-title">
-    <h2 id="jetwork-title">Jetwork ranks transitions between tissue domains</h2>
-    <p>Fit a gene network that combines co-expression within regions with opposing expression changes across tissue edges.
-      Use it to nominate marker partners and map candidate boundaries in a new specimen.</p>
+    <h2 id="jetwork-title"><span lang="en">How does a gene pair become a tissue boundary?</span><span lang="ko">유전자 쌍으로 조직의 경계를 어떻게 찾을까요?</span></h2>
+    <div lang="en">
+      <p>First rank gene pairs by boundary J at the same spatial scale. A high score points to genes that change in opposite directions across the same steps. Jetwork then ranks <em>pairs of neighboring cells</em> by how strongly their expression changes follow the network.</p>
+      <div class="readout">In ovarian cancer tissue from 58 donors, the four Jetwork scores together reached a boundary AUROC of <strong>0.8949</strong>. Combining them with expression clusters gave <strong>0.9227</strong>. A separate combination with biological markers gave <strong>0.9605</strong>.</div>
+      <p><a href="assets/cosmx/index.html#results">See how the two CosMx models work</a></p>
+    </div>
+    <div lang="ko">
+      <p>먼저 같은 공간 척도에서 유전자 쌍을 경계 J가 큰 순서로 정렬합니다. 한 유전자가 줄어드는 바로 그 자리에서 다른 유전자가 늘어나는 쌍이 위로 올라옵니다. 이제 이 관계가 조직의 어디에 나타나는지 묻습니다. Jetwork는 네트워크가 보여 주는 발현 변화가 뚜렷한 <strong>이웃 세포 쌍</strong>부터 보여 줍니다.</p>
+      <div class="readout">난소암 환자 58명의 조직에서 네 가지 신호를 결합한 Jetwork의 경계 AUROC는 <strong>0.8949</strong>였습니다. 이 점수에 발현 군집을 결합하면 <strong>0.9227</strong>, 별도로 생물학적 마커를 결합하면 <strong>0.9605</strong>였습니다.</div>
+      <p><a href="assets/cosmx/index.html?lang=ko#results">CosMx에서 두 모델이 경계를 찾는 과정 보기</a></p>
+    </div>
+    <h3>Running the original Jetwork example</h3>
     <ol>
       <li>Fit <code>fit_jetwork(training)</code> on expression and spatial graphs from training specimens.</li>
       <li>Run <code>score_jetwork_edges(model, expression, graph)</code> on a held-out section to rank its edges.</li>
@@ -248,6 +261,10 @@ pip install "git+https://github.com/son9john/Spatial_singlecell_DL@juxtaposition
   const story = document.getElementById('story');
   const language = document.getElementById('language');
   function setLanguage(ko) {
+    document.getElementById('jetwork').lang = ko ? 'ko' : 'en';
+    const jump = document.getElementById('cosmxJump');
+    jump.href = 'assets/cosmx/index.html'+(ko?'?lang=ko':'')+'#results';
+    jump.textContent = ko?'CosMx 결과':'CosMx results';
     story.lang = ko ? 'ko' : 'en';
     language.lang = ko ? 'en' : 'ko';
     language.textContent = ko ? 'Read in English' : '한국어로 읽기';

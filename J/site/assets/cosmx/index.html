@@ -135,6 +135,24 @@
     .map, .best, .matrix, .key { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .numbers { font-size: 9pt; }
   }
+#results{margin:16px auto 36px;max-width:860px;line-height:1.57;scroll-margin-top:12px}
+#results:lang(en) [lang=ko],#results:lang(ko) [lang=en]{display:none}
+#results:lang(ko){font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-size:17px;line-height:1.75}
+#results h1{text-align:left;margin:18px 0 12px;font-size:clamp(1.65rem,3.3vw,2.4rem);line-height:1.24}
+#results h2{margin:22px 0 6px;font-size:1.24em;line-height:1.35;text-align:left}
+#results p{margin:8px 0;text-align:left}
+#results strong,#results b{color:#006254}
+#results .switch{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.91em}
+#results button{cursor:pointer;background:white;border:1px solid #9badac;padding:5px 12px;color:#006254;font:inherit}
+#results .score{width:100%;border-collapse:collapse;margin:16px 0;font-size:1em}
+#results .score td,#results .score th{padding:10px 8px;text-align:right;border-bottom:1px solid #b5c9c7}
+#results .score th:first-child{text-align:left;font-weight:normal}
+#results .score td:last-child{font-weight:bold;font-variant-numeric:tabular-nums}
+#results .score tbody tr:nth-child(n+2){background:#e9f5f1}
+#results .compare{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+#results summary{cursor:pointer;font-weight:bold}
+#results .small{font-size:.93em;color:#384748}
+@media(max-width:700px){#results .compare{display:block}#results .score{font-size:.91em}#results .score td,#results .score th{padding:8px 4px}#results:lang(ko){font-size:16px}#results .switch{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -143,8 +161,42 @@
     <a href="../../index.html#jetwork">← juxtaposed / Jetwork</a>
     <span>CosMx, SCP2640</span>
   </nav>
+<article id="results" lang="en">
+<div class="switch"><a lang="en" href="../../index.html#story">How J began with a map</a><a lang="ko" href="../../index.html?lang=ko#story">지도에서 출발한 J의 발견 과정</a><button type="button" id="dual">한국어</button></div>
+  <h1 lang="en">Where do neighboring cells change type?</h1>
+  <h1 lang="ko">이웃한 두 세포의 유형은 어디에서 달라질까요?</h1>
+  <p lang="en">Two genes can each form a distinct patch even when Lee’s L between them is near zero. The patches might meet or lie far apart. Boundary J asks whether one gene falls as the other rises across the very same neighboring locations.</p>
+  <p lang="ko">Lee의 L이 0에 가까워도 유전자마다 뚜렷한 발현 영역이 보였습니다. 두 영역이 맞닿아도 멀리 떨어져도 비슷한 값이 나왔습니다. 그래서 경계 J는 바로 옆 지점으로 옮길 때 한 유전자가 줄어드는 동시에 다른 유전자가 늘어나는지 묻습니다.</p>
+  <h2 lang="en">From ranking gene pairs to ranking cell pairs</h2>
+  <h2 lang="ko">유전자 쌍에서 이웃 세포 쌍으로</h2>
+  <p lang="en">Rank gene pairs by decreasing J to find opposing transitions. To locate them in a tissue, Jetwork scores each neighboring cell pair. It averages four ranks covering coexpression, opposing changes, and the corresponding contrasts between groups of genes. Each rank combines raw and spatially smoothed expression.</p>
+  <p lang="ko">같은 척도에서 모든 유전자 쌍의 J를 계산하고 큰 값부터 정렬하면 반대 방향으로 변하는 후보를 찾을 수 있습니다. 그 변화가 나타나는 위치를 찾기 위해 Jetwork는 이웃 세포 쌍마다 공발현과 반대 방향 변화, 그리고 두 관계를 유전자 그룹 단위로 본 결과까지 네 순위를 평균합니다. 각 순위에는 원래 발현값과 이웃을 따라 평활화한 값이 함께 들어갑니다.</p>
+  <h2 lang="en">Two ways to extend the same network</h2>
+  <h2 lang="ko">같은 네트워크에서 출발하는 두 가지 방법</h2><table class="score"><thead>
+  <tr><th><span lang="en">Model</span><span lang="ko">모델</span></th><th><span lang="en">Score weights</span><span lang="ko">점수 비중</span></th><th>AUROC</th></tr></thead><tbody>
+  <tr><th scope="row"><span lang="en">Jetwork v2</span><span lang="ko">Jetwork v2</span></th><td><span lang="en">Network only</span><span lang="ko">네트워크만</span></td><td>0.8949</td></tr>
+  <tr><th scope="row"><span lang="en">With expression clusters</span><span lang="ko">발현 군집 결합</span></th><td><span lang="en">75% network + 25% clusters</span><span lang="ko">네트워크 75% + 군집 25%</span></td><td>0.9227</td></tr>
+  <tr><th scope="row"><span lang="en">With biological markers</span><span lang="ko">생물학적 마커 결합</span></th><td><span lang="en">20% network + 80% markers</span><span lang="ko">네트워크 20% + 마커 80%</span></td><td>0.9605</td></tr></tbody></table>
+  <div class="compare"><div>
+  <h2 lang="en">Can expression alone help?</h2>
+  <h2 lang="ko">마커 없이 발현 패턴만 본다면?</h2>
+  <p lang="en">We grouped expression profiles into 30 clusters without cell-type labels. The more two neighbors differed in cluster membership, the higher their boundary score. Clusters alone reached 0.8191. Adding cluster information improved the network score in <strong>55 of 58 donors</strong>.</p>
+  <p lang="ko">세포 유형 정답 없이 발현 패턴을 30개 군집으로 묶었습니다. 이웃한 두 세포가 서로 다른 군집에 속할 가능성이 클수록 경계 점수를 높였습니다. 군집만 쓰면 0.8191이었고, 군집을 결합한 모델은 <strong>58명 중 55명</strong>에서 네트워크 단독보다 높았습니다.</p></div><div>
+  <h2 lang="en">What do known markers add?</h2>
+  <h2 lang="ko">알려진 마커를 활용한다면?</h2>
+  <p lang="en">We used clear marker patterns, such as EPCAM and keratins or CD3D and CD3E, to learn seven cell-type profiles. The marker model alone reached <strong>0.9568</strong>. We combined it directly with the network, leaving out the clustering score.</p>
+  <p lang="ko">EPCAM과 케라틴, CD3D와 CD3E처럼 알려진 마커가 뚜렷한 세포에서 일곱 세포 유형의 발현 특징을 학습했습니다. 마커 모델만으로도 <strong>0.9568</strong>이었습니다. 이 모델은 군집 점수를 빼고 네트워크와 직접 결합했습니다.</p></div></div>
+  <h2 lang="en">What does the score measure?</h2>
+  <h2 lang="ko">AUROC는 무엇을 측정했을까요?</h2>
+  <p lang="en">We ranked 1,712,510 neighboring cell pairs from 491,792 cells in 100 CosMx fields. A reference boundary joins two cells with different author annotations. We averaged field AUROCs within each donor, then gave the 58 donors equal weight. This measures boundary ranking. It does not tell us the fraction of individual cells typed correctly.</p>
+  <p lang="ko">CosMx 시야 100개의 세포 491,792개에서 이웃 1,712,510쌍을 평가했습니다. 원 연구에서 서로 다른 세포 유형으로 주석을 단 이웃 쌍을 경계로 정의했습니다. 시야별 AUROC를 환자 안에서 평균한 뒤 58명에게 같은 비중을 줬습니다. 개별 세포의 유형을 맞힌 비율과는 다른 지표입니다.</p>
+  <details><summary><span lang="en">What changed when we replaced negative Pearson correlation with J?</span><span lang="ko">음의 Pearson 상관을 J로 바꾼 효과는?</span></summary>
+  <p lang="en">In the same network, switching from negative Pearson to J raised AUROC from 0.8876 to 0.8949. With markers, the corresponding scores were 0.9600 and 0.9605. We fit each network and its companion model on 57 donors and scored the remaining donor. We scaled principal components across the cohort for clustering. We explored models and weights on this cohort, so independent validation remains open.</p>
+  <p lang="ko">구조를 맞춘 네트워크에서 음의 Pearson을 J로 바꾸면 0.8876에서 0.8949로 올랐습니다. 마커와 결합했을 때는 각각 0.9600과 0.9605였습니다. 57명으로 모델을 학습해 남은 한 명을 평가하는 과정을 반복했습니다. 군집 분석에 쓰는 주성분의 척도는 전체 코호트에서 맞췄습니다. 같은 자료에서 모델과 가중치를 비교해 선택했으므로 독립 검증이 필요합니다.</p></details>
+  <p class="small"><a href="jetwork-v2.csv"><span lang="en">Download the results (CSV)</span><span lang="ko">결과표 내려받기 (CSV)</span></a>　<a href="supplement.html"><span lang="en">Supplementary comparison</span><span lang="ko">부록 비교</span></a>　<a href="#spatial"><span lang="en">Original field maps</span><span lang="ko">기존 시야별 지도</span></a></p>
+</article>
   <header>
-    <h1>Jetwork in ovarian cancer tissue</h1>
+    <h2>Original Jetwork benchmark in ovarian cancer tissue</h2>
     <p>We compared the expression gradient and Jetwork as predictors of boundaries between neighboring cells of different types in high-grade serous ovarian cancer. We selected two favorable examples in which Jetwork ranked boundaries more accurately than the gradient. The full analysis included 100 fields from 58 donors.</p>
   </header>
   <section aria-labelledby="spatial">
@@ -212,7 +264,7 @@
       <h2 id="boundary">Boundary classification across 58 donors</h2>
       <a href="boundary-performance.png">All models and confidence intervals</a>
     </div>
-    <p class="summary">Adding Jetwork to the gradient raised mean AP from 0.575 to 0.753 under the authors’ labels. The combined model had the highest AP under both annotations. The gradient with a coexpression-only network had the highest AUROC.</p>
+    <p class="summary">Adding Jetwork to the gradient raised mean AP from 0.575 to 0.753 under the authors’ labels. Among the original models below, gradient with Jetwork had the highest AP and gradient with coexpression had the highest AUROC.</p>
     <table class="matrix" aria-label="Mean boundary scores across 58 donors. The highest value in each column is in bold.">
       <colgroup><col></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
       <thead>
@@ -252,7 +304,14 @@
 <script>
 (() => {
   const main = document.querySelector("main");
-  const blocks = [...main.querySelectorAll("p, h2")];
+  const story = document.getElementById("results"), toggle = document.getElementById("dual");
+  function switchText(ko) {
+    story.lang = ko ? "ko" : "en";
+    toggle.textContent = ko ? "English" : "한국어";
+  }
+  switchText(new URLSearchParams(location.search).get("lang")==="ko");
+  toggle.onclick=()=>switchText(story.lang!=="ko");
+  const blocks = [...main.querySelectorAll("p, h2")].filter(b=>!b.closest("#results"));
   // Measure text fragments after wrapping. Bold spans can add duplicate rectangles on the same line.
   function lineCenters(block) {
     const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
