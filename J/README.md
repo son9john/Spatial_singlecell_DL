@@ -47,17 +47,16 @@ For opposing transitions, score all eligible pairs at a common scale and sort by
 
 Rank gene pairs by boundary J, then use the network to rank neighboring cells. We asked which neighbors had different cell-type annotations in 100 fields from 58 ovarian cancer donors (SCP2640).
 
-| Boundary model | AUROC |
-|---|---:|
-| Jetwork v2 with four network scores | 0.8949 |
-| 75% network and 25% expression clusters | **0.9227** |
-
-| Jetwork v2 | Jetwork v2 with expression clusters |
+| Clustering alone | 25% clustering + 75% Jetwork v2 |
 |:---:|:---:|
-| ![Network in field SMI_T11_F002](site/assets/cosmx/t11-network.png) | ![With clustering in the same field](site/assets/cosmx/t11-clusters.png) |
-| 20 same-type pairs | 2 same-type pairs |
+| ![Clustering in SMI_T11_F002](site/assets/cosmx/t11-k30.png) | ![Clustering with Jetwork v2 in the same field](site/assets/cosmx/t11-combined.png) |
+| 34 same-type pairs among the top 1,147 | 2 same-type pairs among the top 1,147 |
+| Field AUROC 0.8947 | Field AUROC 0.9180 |
+| Mean AUROC across 58 donors 0.8191 | **Mean AUROC across 58 donors 0.9227** |
 
-In SMI_T11_F002, each method selected 1,147 neighboring pairs. The maps share 933 pairs. Light teal shows shared cross-type pairs, dark teal shows cross-type pairs unique to each map, and orange shows pairs with the same study annotation. Adding clustering increased boundary AUROC in 55 of 58 donors. We chose the weights on this cohort, so these results are exploratory.
+Boundary AUROC rose in 57 of 58 donors. Light teal shows shared cross-type pairs, dark teal shows cross-type pairs unique to each map, and orange shows pairs with the same study annotation. We chose the weights on this cohort, so these results are exploratory.
+
+**From v1 to v2.** In the same field, Jetwork v1 scored opposing changes on smoothed expression (0.7433). Averaging the ranks before and after smoothing gave 0.7459. Giving coexpression a separate score raised AUROC to 0.8384. Two additional scores for gene groups brought Jetwork v2 to 0.8439. Neither version used cell clusters. Jetwork v2 alone averaged 0.8949 across donors.
 
 [Methods and results](https://son9john.github.io/Spatial_singlecell_DL/assets/cosmx/index.html#results) · [한국어 설명](https://son9john.github.io/Spatial_singlecell_DL/assets/cosmx/index.html?lang=ko#results) · [Supplementary comparison](site/assets/cosmx/supplement.html)
 

@@ -188,13 +188,13 @@
     <h2 id="jetwork-title"><span lang="en">How does a gene pair become a tissue boundary?</span><span lang="ko">유전자 쌍으로 조직의 경계를 어떻게 찾을까요?</span></h2>
     <div lang="en">
       <p>First rank gene pairs by boundary J at the same spatial scale. A high score points to genes that change in opposite directions across the same steps. Jetwork then ranks <em>pairs of neighboring cells</em> by how strongly their expression changes follow the network.</p>
-      <div class="readout">In ovarian cancer tissue from 58 donors, the four Jetwork scores together reached a boundary AUROC of <strong>0.8949</strong>. Combining them with expression clusters gave <strong>0.9227</strong>. Boundary AUROC rose in 55 of 58 donors.</div>
-      <p><a href="assets/cosmx/index.html#results">Compare the same tissue before and after clustering</a></p>
+      <div class="readout">Across 58 donors, clustering alone reached a mean boundary AUROC of <strong>0.8191</strong>. Combining clustering with Jetwork v2 raised it to <strong>0.9227</strong>, with gains in 57 donors.</div>
+      <p><a href="assets/cosmx/index.html#results">See what Jetwork adds to clustering and how v2 differs from v1</a></p>
     </div>
     <div lang="ko">
       <p>먼저 같은 공간 척도에서 유전자 쌍을 경계 J가 큰 순서로 정렬합니다. 한 유전자가 줄어드는 바로 그 자리에서 다른 유전자가 늘어나는 쌍이 위로 올라옵니다. 이제 이 관계가 조직의 어디에 나타나는지 묻습니다. Jetwork는 네트워크가 보여 주는 발현 변화가 뚜렷한 <strong>이웃 세포 쌍</strong>부터 보여 줍니다.</p>
-      <div class="readout">난소암 환자 58명의 조직에서 네 가지 신호를 결합한 Jetwork의 경계 AUROC는 <strong>0.8949</strong>였습니다. 이 점수에 발현 군집을 결합하면 <strong>0.9227</strong>로 올랐습니다. 58명 중 55명에서 AUROC가 높아졌습니다.</div>
-      <p><a href="assets/cosmx/index.html?lang=ko#results">같은 CosMx 조직에서 군집을 더하기 전후의 경계 비교하기</a></p>
+      <div class="readout">난소암 환자 58명에서 군집 단독의 평균 경계 AUROC는 <strong>0.8191</strong>이었습니다. Jetwork v2를 결합하면 <strong>0.9227</strong>로 올랐고, 58명 중 57명에서 개선됐습니다.</div>
+      <p><a href="assets/cosmx/index.html?lang=ko#results">같은 조직에서 군집 단독과 Jetwork 결합 비교하기 · v1과 v2의 차이 보기</a></p>
     </div>
     <h3>Running the original Jetwork example</h3>
     <ol>
