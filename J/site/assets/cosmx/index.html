@@ -149,10 +149,13 @@
 #results .score th:first-child{text-align:left;font-weight:normal}
 #results .score td:last-child{font-weight:bold;font-variant-numeric:tabular-nums}
 #results .score tbody tr:nth-child(n+2){background:#e9f5f1}
-#results .compare{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+#results .maps{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:10px 0 17px}
+#results .maps h2,#results .maps figcaption{text-align:center;margin:6px 0;line-height:1.4}
+#results .maps img{display:block;width:100%;height:auto}
+#results #diff[aria-pressed=true]{color:white;background:#006254}
 #results summary{cursor:pointer;font-weight:bold}
 #results .small{font-size:.93em;color:#384748}
-@media(max-width:700px){#results .compare{display:block}#results .score{font-size:.91em}#results .score td,#results .score th{padding:8px 4px}#results:lang(ko){font-size:16px}#results .switch{flex-wrap:wrap}}
+@media(max-width:700px){#results .maps{grid-template-columns:1fr;gap:10px}#results .score{font-size:.91em}#results .score td,#results .score th{padding:8px 4px}#results:lang(ko){font-size:16px}#results .switch{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -163,36 +166,44 @@
   </nav>
 <article id="results" lang="en">
 <div class="switch"><a lang="en" href="../../index.html#story">How J began with a map</a><a lang="ko" href="../../index.html?lang=ko#story">지도에서 출발한 J의 발견 과정</a><button type="button" id="dual">한국어</button></div>
-  <h1 lang="en">Where do neighboring cells change type?</h1>
-  <h1 lang="ko">이웃한 두 세포의 유형은 어디에서 달라질까요?</h1>
-  <p lang="en">Two genes can each form a distinct patch even when Lee’s L between them is near zero. The patches might meet or lie far apart. Boundary J asks whether one gene falls as the other rises across the very same neighboring locations.</p>
-  <p lang="ko">Lee의 L이 0에 가까워도 유전자마다 뚜렷한 발현 영역이 보였습니다. 두 영역이 맞닿아도 멀리 떨어져도 비슷한 값이 나왔습니다. 그래서 경계 J는 바로 옆 지점으로 옮길 때 한 유전자가 줄어드는 동시에 다른 유전자가 늘어나는지 묻습니다.</p>
+  <h1 lang="en">Which boundaries change with clustering?</h1>
+  <h1 lang="ko">군집을 더하면 어느 경계가 달라질까요?</h1>
+  <p lang="en">In one ovarian cancer field, each method selected its top 1,147 of 11,461 neighboring cell pairs. The two maps share 933 pairs. The other 214 in each map show where clustering changed the ranking.</p>
+  <p lang="ko">같은 난소암 조직에서 이웃 세포 11,461쌍 중 각 방법이 경계 점수를 가장 높게 매긴 1,147쌍을 그렸습니다. 두 지도에 공통으로 남은 쌍은 933개입니다. 각 지도에만 보이는 214쌍을 비교해 보세요.</p>
+  <div class="switch"><small>CosMx · SMI_T11_F002 · <span lang="en">3,267 cells</span><span lang="ko">세포 3,267개</span></small>
+  <button type="button" id="diff" aria-pressed="false"><span lang="en">Show changes only</span><span lang="ko">달라진 쌍만 보기</span></button></div>
+  <div class="maps">
+    <figure><h2><span lang="en">Jetwork v2 alone</span><span lang="ko">Jetwork v2 단독</span></h2>
+    <a href="t11-network.png"><img src="t11-network.png" data-map="network" width="1800" height="1200" alt="SMI_T11_F002, Jetwork v2"></a>
+    <figcaption><strong>AUROC 0.8439</strong><br><span lang="en">20 same-type pairs in the top 10%</span><span lang="ko">상위 10% 중 같은 세포 유형 20쌍</span></figcaption></figure>
+    <figure><h2><span lang="en">Jetwork v2 + clusters</span><span lang="ko">Jetwork v2 + 발현 군집</span></h2>
+    <a href="t11-clusters.png"><img src="t11-clusters.png" data-map="clusters" width="1800" height="1200" alt="SMI_T11_F002, Jetwork v2 + clusters"></a>
+    <figcaption><strong>AUROC 0.9180</strong><br><span lang="en">2 same-type pairs in the top 10%</span><span lang="ko">상위 10% 중 같은 세포 유형 2쌍</span></figcaption></figure>
+  </div>
+  <p class="small" lang="en"><b style="color:#377d79">Light teal</b> marks cross-type pairs in both maps. <b>Dark teal</b> marks cross-type pairs in only one. <b style="color:#b04409">Orange</b> marks pairs with the same study annotation. Field AUROC uses all 11,461 pairs.</p>
+  <p class="small" lang="ko">서로 다른 세포 유형을 잇는 선 중 <b style="color:#377d79">연한 청록색</b>은 두 지도에 공통이고 <b>진한 청록색</b>은 한쪽에만 있습니다. <b style="color:#b04409">주황색</b>은 원 연구에서 같은 세포 유형으로 분류한 쌍입니다. 시야별 AUROC는 11,461쌍 전체로 계산했습니다.</p>
+  <p lang="en">All 214 pairs that entered the top 10% crossed cell types. Of the 214 that left, 196 also crossed types and 18 joined cells of the same type. This selected field illustrates the change.</p>
+  <p lang="ko">새로 진입한 214쌍은 모두 서로 다른 세포 유형을 이었습니다. 순위에서 빠진 214쌍 중 196쌍도 서로 다른 유형을 이었고, 나머지 18쌍은 같은 유형이었습니다. 이 시야는 변화를 보여 주기 위해 고른 예시입니다.</p>
+  <h2 lang="en">Across 58 donors, boundary AUROC rose in 55</h2>
+  <h2 lang="ko">환자 58명 중 55명에서 경계 AUROC가 올랐습니다</h2>
+  <table class="score"><thead>
+  <tr><th><span lang="en">Model</span><span lang="ko">모델</span></th><th><span lang="en">Score weights</span><span lang="ko">점수 비중</span></th><th>AUROC</th></tr></thead><tbody>
+  <tr><th scope="row"><span lang="en">Jetwork v2</span><span lang="ko">Jetwork v2</span></th><td><span lang="en">Network only</span><span lang="ko">네트워크만</span></td><td>0.8949</td></tr>
+  <tr><th scope="row"><span lang="en">With expression clusters</span><span lang="ko">발현 군집 결합</span></th><td><span lang="en">75% network + 25% clusters</span><span lang="ko">네트워크 75% + 군집 25%</span></td><td>0.9227</td></tr></tbody></table>
   <h2 lang="en">From ranking gene pairs to ranking cell pairs</h2>
   <h2 lang="ko">유전자 쌍에서 이웃 세포 쌍으로</h2>
   <p lang="en">Rank gene pairs by decreasing J to find opposing transitions. To locate them in a tissue, Jetwork scores each neighboring cell pair. It averages four ranks covering coexpression, opposing changes, and the corresponding contrasts between groups of genes. Each rank combines raw and spatially smoothed expression.</p>
   <p lang="ko">같은 척도에서 모든 유전자 쌍의 J를 계산하고 큰 값부터 정렬하면 반대 방향으로 변하는 후보를 찾을 수 있습니다. 그 변화가 나타나는 위치를 찾기 위해 Jetwork는 이웃 세포 쌍마다 공발현과 반대 방향 변화, 그리고 두 관계를 유전자 그룹 단위로 본 결과까지 네 순위를 평균합니다. 각 순위에는 원래 발현값과 이웃을 따라 평활화한 값이 함께 들어갑니다.</p>
-  <h2 lang="en">Two ways to extend the same network</h2>
-  <h2 lang="ko">같은 네트워크에서 출발하는 두 가지 방법</h2><table class="score"><thead>
-  <tr><th><span lang="en">Model</span><span lang="ko">모델</span></th><th><span lang="en">Score weights</span><span lang="ko">점수 비중</span></th><th>AUROC</th></tr></thead><tbody>
-  <tr><th scope="row"><span lang="en">Jetwork v2</span><span lang="ko">Jetwork v2</span></th><td><span lang="en">Network only</span><span lang="ko">네트워크만</span></td><td>0.8949</td></tr>
-  <tr><th scope="row"><span lang="en">With expression clusters</span><span lang="ko">발현 군집 결합</span></th><td><span lang="en">75% network + 25% clusters</span><span lang="ko">네트워크 75% + 군집 25%</span></td><td>0.9227</td></tr>
-  <tr><th scope="row"><span lang="en">With biological markers</span><span lang="ko">생물학적 마커 결합</span></th><td><span lang="en">20% network + 80% markers</span><span lang="ko">네트워크 20% + 마커 80%</span></td><td>0.9605</td></tr></tbody></table>
-  <div class="compare"><div>
-  <h2 lang="en">Can expression alone help?</h2>
-  <h2 lang="ko">마커 없이 발현 패턴만 본다면?</h2>
-  <p lang="en">We grouped expression profiles into 30 clusters without cell-type labels. The more two neighbors differed in cluster membership, the higher their boundary score. Clusters alone reached 0.8191. Adding cluster information improved the network score in <strong>55 of 58 donors</strong>.</p>
-  <p lang="ko">세포 유형 정답 없이 발현 패턴을 30개 군집으로 묶었습니다. 이웃한 두 세포가 서로 다른 군집에 속할 가능성이 클수록 경계 점수를 높였습니다. 군집만 쓰면 0.8191이었고, 군집을 결합한 모델은 <strong>58명 중 55명</strong>에서 네트워크 단독보다 높았습니다.</p></div><div>
-  <h2 lang="en">What do known markers add?</h2>
-  <h2 lang="ko">알려진 마커를 활용한다면?</h2>
-  <p lang="en">We used clear marker patterns, such as EPCAM and keratins or CD3D and CD3E, to learn seven cell-type profiles. The marker model alone reached <strong>0.9568</strong>. We combined it directly with the network, leaving out the clustering score.</p>
-  <p lang="ko">EPCAM과 케라틴, CD3D와 CD3E처럼 알려진 마커가 뚜렷한 세포에서 일곱 세포 유형의 발현 특징을 학습했습니다. 마커 모델만으로도 <strong>0.9568</strong>이었습니다. 이 모델은 군집 점수를 빼고 네트워크와 직접 결합했습니다.</p></div></div>
+
+  <p lang="en">We grouped cells into 30 expression clusters without cell-type labels. A pair ranks higher when its cells are likely to belong to different clusters. Clusters alone scored 0.8191.</p>
+  <p lang="ko">세포 유형 주석을 쓰지 않고 발현 패턴으로 30개 군집을 만들었습니다. 두 세포가 서로 다른 군집에 속할 가능성이 클수록 경계 점수를 높였습니다. 군집만 사용한 AUROC는 0.8191이었습니다.</p>
   <h2 lang="en">What does the score measure?</h2>
   <h2 lang="ko">AUROC는 무엇을 측정했을까요?</h2>
   <p lang="en">We ranked 1,712,510 neighboring cell pairs from 491,792 cells in 100 CosMx fields. A reference boundary joins two cells with different author annotations. We averaged field AUROCs within each donor, then gave the 58 donors equal weight. This measures boundary ranking. It does not tell us the fraction of individual cells typed correctly.</p>
   <p lang="ko">CosMx 시야 100개의 세포 491,792개에서 이웃 1,712,510쌍을 평가했습니다. 원 연구에서 서로 다른 세포 유형으로 주석을 단 이웃 쌍을 경계로 정의했습니다. 시야별 AUROC를 환자 안에서 평균한 뒤 58명에게 같은 비중을 줬습니다. 개별 세포의 유형을 맞힌 비율과는 다른 지표입니다.</p>
   <details><summary><span lang="en">What changed when we replaced negative Pearson correlation with J?</span><span lang="ko">음의 Pearson 상관을 J로 바꾼 효과는?</span></summary>
-  <p lang="en">In the same network, switching from negative Pearson to J raised AUROC from 0.8876 to 0.8949. With markers, the corresponding scores were 0.9600 and 0.9605. We fit each network and its companion model on 57 donors and scored the remaining donor. We scaled principal components across the cohort for clustering. We explored models and weights on this cohort, so independent validation remains open.</p>
-  <p lang="ko">구조를 맞춘 네트워크에서 음의 Pearson을 J로 바꾸면 0.8876에서 0.8949로 올랐습니다. 마커와 결합했을 때는 각각 0.9600과 0.9605였습니다. 57명으로 모델을 학습해 남은 한 명을 평가하는 과정을 반복했습니다. 군집 분석에 쓰는 주성분의 척도는 전체 코호트에서 맞췄습니다. 같은 자료에서 모델과 가중치를 비교해 선택했으므로 독립 검증이 필요합니다.</p></details>
+  <p lang="en">In the same network, switching from negative Pearson to J raised AUROC from 0.8876 to 0.8949. We fit the network and clusters on 57 donors and scored the remaining donor. We scaled principal components across the cohort for clustering. We explored models and weights on this cohort, so independent validation remains open.</p>
+  <p lang="ko">구조를 맞춘 네트워크에서 음의 Pearson을 J로 바꾸면 0.8876에서 0.8949로 올랐습니다. 57명으로 모델을 학습해 남은 한 명을 평가하는 과정을 반복했습니다. 군집 분석에 쓰는 주성분의 척도는 전체 코호트에서 맞췄습니다. 같은 자료에서 모델과 가중치를 비교해 선택했으므로 독립 검증이 필요합니다.</p></details>
   <p class="small"><a href="jetwork-v2.csv"><span lang="en">Download the results (CSV)</span><span lang="ko">결과표 내려받기 (CSV)</span></a>　<a href="supplement.html"><span lang="en">Supplementary comparison</span><span lang="ko">부록 비교</span></a>　<a href="#spatial"><span lang="en">Original field maps</span><span lang="ko">기존 시야별 지도</span></a></p>
 </article>
   <header>
@@ -311,6 +322,16 @@
   }
   switchText(new URLSearchParams(location.search).get("lang")==="ko");
   toggle.onclick=()=>switchText(story.lang!=="ko");
+  const diff=story.querySelector('#diff');
+  diff.onclick=()=>{
+    const changes=diff.getAttribute('aria-pressed')!=='true';
+    diff.setAttribute('aria-pressed',String(changes));
+    diff.children[0].textContent=changes?'Show all selected pairs':'Show changes only';
+    diff.children[1].textContent=changes?'상위 10% 전체 보기':'달라진 쌍만 보기';
+    story.querySelectorAll('img[data-map]').forEach(img=>{
+      img.src=img.parentElement.href='t11-'+img.dataset.map+(changes?'-changes':'')+'.png';
+    });
+  };
   const blocks = [...main.querySelectorAll("p, h2")].filter(b=>!b.closest("#results"));
   // Measure text fragments after wrapping. Bold spans can add duplicate rectangles on the same line.
   function lineCenters(block) {

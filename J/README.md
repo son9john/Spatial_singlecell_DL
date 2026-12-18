@@ -51,9 +51,13 @@ Rank gene pairs by boundary J, then use the network to rank neighboring cells. W
 |---|---:|
 | Jetwork v2 with four network scores | 0.8949 |
 | 75% network and 25% expression clusters | **0.9227** |
-| 20% network and 80% biological markers | **0.9605** |
 
-The two combinations start from the same network. The marker model alone scored 0.9568. We compared the weights on this cohort. These exploratory results measure boundary ranking, not cell classification accuracy.
+| Jetwork v2 | Jetwork v2 with expression clusters |
+|:---:|:---:|
+| ![Network in field SMI_T11_F002](site/assets/cosmx/t11-network.png) | ![With clustering in the same field](site/assets/cosmx/t11-clusters.png) |
+| 20 same-type pairs | 2 same-type pairs |
+
+In SMI_T11_F002, each method selected 1,147 neighboring pairs. The maps share 933 pairs. Light teal shows shared cross-type pairs, dark teal shows cross-type pairs unique to each map, and orange shows pairs with the same study annotation. Adding clustering increased boundary AUROC in 55 of 58 donors. We chose the weights on this cohort, so these results are exploratory.
 
 [Methods and results](https://son9john.github.io/Spatial_singlecell_DL/assets/cosmx/index.html#results) · [한국어 설명](https://son9john.github.io/Spatial_singlecell_DL/assets/cosmx/index.html?lang=ko#results) · [Supplementary comparison](site/assets/cosmx/supplement.html)
 
