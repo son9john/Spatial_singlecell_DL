@@ -16,7 +16,7 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
          font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-  main { max-width: 980px; margin: 0 auto; padding: 48px 16px 64px; }
+  main { max-width: 980px; margin: 0 auto; padding: 30px 16px 64px; }
   h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
   .lede { color: var(--muted); font-size: 1.1rem; margin: 0 0 32px; max-width: 760px; }
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -52,16 +52,18 @@
   article:lang(en) [lang=ko],article:lang(ko) [lang=en] {display:none}
   article:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
   article p,article dd {font-size:1.1rem;line-height:1.7}
-  article h1 {font: bold clamp(2.2rem,5.6vw,3.5rem)/1.08 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
-  article:lang(ko) h1 {font:700 clamp(1.55rem,4.4vw,2.25rem)/1.3 -apple-system,sans-serif;letter-spacing:-.04em}
+  article h1 {font: bold clamp(1.65rem,4.2vw,2.45rem)/1.08 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+  article:lang(ko) h1 {font:700 clamp(1.23rem,3.55vw,1.77rem)/1.3 -apple-system,sans-serif;letter-spacing:-.04em}
   article h2 {margin:36px 0 8px;line-height:1.3;font-size:1.55rem;letter-spacing:-.02em}
-  .story-nav {display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;margin:0 auto 36px;max-width:740px;border-bottom:1px solid var(--line);padding-bottom:16px;font-size:.92rem}
+  .story-nav {display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;margin:0 auto 24px;max-width:740px;border-bottom:1px solid var(--line);padding-bottom:16px;font-size:.92rem}
   .story-nav a {color:var(--ink);font-weight:600;text-decoration:none}
   .story-nav a:hover{text-decoration:underline}
   .story-nav button {margin-left:auto}
   button {font:inherit;color:var(--ink);background:var(--bg);cursor:pointer;padding:6px 12px;border:1px solid var(--muted);border-radius:6px}
   button:hover,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
   article .byline,article .fine {font-size:.92rem;color:var(--muted)}
+  article .byline {margin:6px 0 18px;font-size:.82rem;line-height:1.5}
+  @media(max-width:560px){article h1 br{display:none}}
   .lab {margin:32px 0;padding:clamp(14px,4vw,30px);border:1px solid var(--line);background:var(--card);border-radius:12px}
   .lab h2 {margin:0}
   .track {margin:22px 0 14px;position:relative;background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px 2.5%);height:78px;border-right:1px solid var(--line)}
@@ -100,14 +102,15 @@
     <button id="language" type="button" lang="ko">한국어로 읽기</button>
   </nav>
   <article id="story" lang="en">
-    <h1><span lang="en">Where does one gene give way to another?</span><span lang="ko">한 유전자의 발현이 줄어드는 바로 그 자리에서<br>다른 유전자의 발현이 늘어날까요?</span></h1>
-    <p class="byline">Junho Song &nbsp; / &nbsp; <time datetime="2026-12-17T22:25:00-05:00">17 Dec 2026</time> &nbsp; / &nbsp; juxtaposed</p>
+    <h1><span lang="en">Where does one gene give way to another?</span><span lang="ko">한 유전자의 발현이 줄어드는 바로 그 자리에서<br> 다른 유전자의 발현이 늘어날까요?</span></h1>
+    <p class="byline">Junho Song &nbsp; / &nbsp; <time datetime="2026-12-19T14:19:00-05:00">19 Dec 2026</time> &nbsp; / &nbsp; juxtaposed</p>
     <div lang="en">
       <p>At a lecture on geographic statistics as an undergraduate, I wondered how much of a map we could keep if we replaced neighborhoods with spots on a tissue slide. Each gene would have its own map. What would we learn by laying two of them over each other?</p>
       <p>In <a href="https://github.com/son9john/Spatial_singlecell_DL/commit/94156124a90602450cef30d428b849ab4f48048d">2021</a> I tried Lee’s L on Visium data. I expected to learn the most from the extremes. A positive L meant the two neighborhood averages tended to rise together. A negative L meant high values on one map tended to line up with low values on the other.</p>
       <h2>The pairs I kept coming back to were near zero.</h2>
       <p>I first looked for pairs where both maps kept their structure after averaging nearby spots, giving large L<sub>xx</sub> and L<sub>yy</sub>. Among those, I looked at pairs with L<sub>xy</sub> closest to zero. Some had a striking pattern. One patch ended just where the next began. But two distant patches could produce almost the same numbers.</p>
       <p><strong>What if we walked across the tissue, one step at a time?</strong> At each step, we could ask whether one marker fell as the other rose. That question became the juxtaposition index, <strong>boundary J</strong>.</p>
+      <p>At a healing wound, a change in the mix of cells can shift both markers. Their meeting point gives us a place to look for a third gene that peaks only in a narrow strip along the edge.</p>
     </div>
     <div lang="ko">
       <p>학부 때 지리통계 강연을 듣다가 문득 이런 생각이 들었습니다. 지도에서 동네 하나를 조직 슬라이드의 한 점으로 바꾸면 어떨까? 유전자마다 발현 지도가 한 장씩 생길 텐데, 그중 두 장을 포개면 무엇이 보일까?</p>
@@ -115,6 +118,7 @@
       <h2>그런데 자꾸 눈이 가는 건 0 근처였습니다.</h2>
       <p>먼저 주변 값을 평균해도 각자 뚜렷한 무늬가 남는 쌍, 즉 L<sub>xx</sub>와 L<sub>yy</sub>가 모두 큰 쌍을 골랐습니다. 그중 L<sub>xy</sub>가 0에 가까운 순서대로 지도를 펼쳐 봤습니다. 한 유전자의 발현 영역이 끝나는 곳에서 다른 유전자의 영역이 시작되는 모습이 보였습니다. 문제는 두 영역이 멀리 떨어져 있어도 비슷한 숫자가 나온다는 점이었습니다.</p>
       <p><strong>조직 위를 한 걸음씩 걸어 보면 어떨까?</strong> 이웃한 두 점 사이에서 한 유전자의 발현이 줄어드는 바로 그 걸음에 다른 유전자의 발현이 늘어나는지 살펴봤습니다. 그 질문에서 출발한 지표가 <strong>경계 J</strong>입니다.</p>
+      <p>가령 상처가 아물 때는 세포 구성이 달라지는 것만으로도 두 표지의 발현이 엇갈릴 수 있습니다. 두 표지가 교차하는 곳을 찾으면 한 걸음 더 들어갈 수 있습니다. 그 좁은 경계에서만 유독 높아지는 세 번째 유전자가 있을까요?</p>
     </div>
     <figure class="lab">
       <h2><span lang="en">Move the second patch</span><span lang="ko">두 번째 영역을 옮겨 보세요</span></h2>
