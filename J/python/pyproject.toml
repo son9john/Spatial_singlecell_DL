@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "juxtaposed"
-version = "0.5.0"
+version = "0.6.0"
 description = "The juxtaposition index J: gradient-domain bivariate statistics with spectral-null inference for all gene pairs in spatial omics"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -36,8 +36,8 @@ test = ["pytest>=7", "pandas>=1.4"]
 mlx = ["mlx>=0.32.4; platform_system == 'Darwin' and platform_machine == 'arm64' and python_version >= '3.10'"]
 
 [project.urls]
-Homepage = "https://github.com/Spatial-Transcriptomics-L/J-analysis"
-Issues = "https://github.com/Spatial-Transcriptomics-L/J-analysis/issues"
+Homepage = "https://github.com/son9john/Spatial_singlecell_DL"
+Issues = "https://github.com/son9john/Spatial_singlecell_DL/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

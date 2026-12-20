@@ -1,5 +1,15 @@
 # juxtaposed
 
+**v0.6.0 · 2026-12-19 EST** · [Try six genes in a colorectal section](https://son9john.github.io/Spatial_singlecell_DL/assets/try-j.html) · [한국어로 실습하기](https://son9john.github.io/Spatial_singlecell_DL/assets/try-j.html?lang=ko)
+
+Start with two aligned expression vectors and a spatial graph. A positive boundary J means opposing changes dominate across neighboring spots. A negative J means the changes tend to agree. Near zero, check for local contributions that cancel. Regional J measures shared neighborhoods. The signed evidence map locates strong local changes. It cannot establish cell communication or causality.
+
+```python
+import juxtaposed as jx
+pair = jx.map_pair(x, y, graph)
+print(pair["boundary_j"], pair["regional_j"])
+```
+
 **22 November 2026 · regional expression.** Use `jx.regional_juxtaposition_matrix(X, graph)` to measure whether two genes occupy similar tissue neighborhoods. Positive values capture shared high or low signal. Use the original `juxtaposition_matrix` for opposing changes across edges. The regional score has descriptive output on [−1, 1] with equally weighted heat steps 1, 2, 4, 8 and 16.
 
 
@@ -12,7 +22,7 @@ different question: **do two genes change across the same tissue edges, and in w
 | J | Meaning |
 |---|---|
 | J > 0 | opposing changes on shared edges, as for complementary domains that touch |
-| J ≈ 0 | no shared transitions, even if the genes are anticorrelated overall |
+| J ≈ 0 | weak net alignment or local contributions that cancel |
 | J < 0 | concordant changes: the genes rise and fall together across boundaries |
 
 For standardized features x, y on a graph with edge weights w, after `scale` smoothing steps:

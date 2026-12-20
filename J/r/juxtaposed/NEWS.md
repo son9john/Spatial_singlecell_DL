@@ -1,3 +1,7 @@
+# juxtaposed 0.6.0 (2026-12-19 EST)
+
+* Added map_pair() for paired scores and a spot map in one call.
+
 # juxtaposed 0.4.0
 
 * 22 November 2026. Adds regional concordance across graph diffusion scales and improves numerical centering of constant features.

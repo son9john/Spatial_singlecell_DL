@@ -395,7 +395,7 @@ md("""
 - Replication across sections, if available.
 
 **Methods sentence you can adapt.** "Spot adjacency was defined by the hexagonal Visium lattice. For each gene pair, the
-juxtaposition index J (juxtaposed v0.5.0) was computed after one step of graph smoothing, and two-sided p-values were obtained
+juxtaposition index J (juxtaposed v0.6.0) was computed after one step of graph smoothing, and two-sided p-values were obtained
 from the spectral sign-flip null of the tissue graph (normal approximation; Monte Carlo p-values from 4,000 sign-flip draws
 for pairs with fewer than 20 effective spectral modes), with Benjamini–Hochberg correction over all pairs. Interfaces were
 mapped with edge-level J (lazy smoother, four steps, ridge 1). Co-localization was assessed with regional J over graph scales

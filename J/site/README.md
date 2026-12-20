@@ -5,6 +5,7 @@ The workflow `.github/workflows/pages.yml` builds this folder and publishes it w
 
 | Path on the site | Source | What it is |
 |---|---|---|
+| `/assets/try-j.html` | `assets/try-j.html` | v0.6.0 · 2026-12-19 EST · Six-gene CRC example and local Visium CSV analysis. No server or build required. |
 | `/` | `index.html` | Landing page |
 | `/r/` | `apps/r/app.R` | Shiny app for R (Shinylive + webR, runs in the browser) |
 | `/python/` | `apps/python/app.py`, `apps/python/readers.py` | Shiny app for Python (Shinylive + Pyodide, runs in the browser) |

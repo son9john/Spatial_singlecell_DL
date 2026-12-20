@@ -1,5 +1,20 @@
 # Juxtaposition index J
 
+**v0.6.0 · 2026-12-19 EST** · [Try six genes in a colorectal section](https://son9john.github.io/Spatial_singlecell_DL/assets/try-j.html) · [한국어로 실습하기](https://son9john.github.io/Spatial_singlecell_DL/assets/try-j.html?lang=ko)
+
+Start with two aligned expression vectors and a spatial graph. A positive boundary J means opposing changes dominate across neighboring spots. A negative J means the changes tend to agree. Near zero, check for local contributions that cancel. Regional J measures shared neighborhoods. The signed evidence map locates strong local changes. It cannot establish cell communication or causality.
+
+```python
+import juxtaposed as jx
+pair = jx.map_pair(x, y, graph)
+print(pair["boundary_j"], pair["regional_j"])
+```
+
+```r
+pair <- juxtaposed::map_pair(x, y, graph)
+print(c(pair$boundary_j, pair$regional_j))
+```
+
 [Move the markers yourself](https://son9john.github.io/Spatial_singlecell_DL/#story) · [한국어 설명](https://son9john.github.io/Spatial_singlecell_DL/?lang=ko#story) · [bioRxiv preprint](https://doi.org/10.64898/2026.12.07.772129) · [v1 PDF](https://www.biorxiv.org/content/10.64898/2026.12.07.772129v1.full.pdf)
 
 ## Where does one gene give way to another?
@@ -64,8 +79,8 @@ Boundary AUROC rose in 57 of 58 donors. Light teal shows shared cross-type pairs
 
 | Folder | What it holds |
 |---|---|
-| `python/` | Python package `juxtaposed` 0.5.0 (adds Monte Carlo spectral p-values and effective spectral modes) |
-| `r/` | R package `juxtaposed` 0.4.0 |
+| `python/` | Python package `juxtaposed` 0.6.0 |
+| `r/` | R package `juxtaposed` 0.6.0 |
 | `analysis/code/` | Scripts that draw the manuscript figures |
 | `analysis/benchmark/` | Benchmark scripts and result tables; Monte Carlo checks in `benchmarks/v3/mc_check`; post hoc experiments of the Supplementary Results in `experiments/` and `revisions/` |
 | `site/` | Website: apps for R and Python, Seurat vignette, Scanpy notebook (<https://son9john.github.io/Spatial_singlecell_DL/>) |
