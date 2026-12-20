@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A held-out CosMx comparison of Jetwork, expression gradients and coexpression for ranking cell-type boundaries in high-grade serous ovarian cancer.">
+<title>Jetwork in ovarian cancer tissue · juxtaposed</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #fff; --ink: #161616; --muted: #454545; --rule: #bcbcbc;
+    --teal: #006d61; --tint: #e3f2ee; --slate: #eaf0f3; --edge: #cbd5d9;
+    --indent: 0px; --gap: 1.24rem;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 18px/1.55 "Times New Roman", Times, serif;
+    font-variant-numeric: tabular-nums;
+  }
+  main { width: min(1120px, calc(100% - 112px)); margin: auto; padding: 24px 0 36px; }
+  h1, h2, p, figure, fieldset { margin: 0; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid black; outline-offset: 3px; }
+  nav, footer, .section-top, .key { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 18px; flex-wrap: wrap; }
+  nav, footer { color: var(--muted); font-size: .95rem; }
+  nav { border-bottom: 1px solid #777; padding-bottom: 8px; }
+  nav a { margin-right: auto; }
+  header { padding: 26px 0 18px; }
+  h1 { font-size: clamp(1.8rem, 3vw, 2.25rem); line-height: 1.15; text-align: center; }
+  header p { margin-top: 16px; }
+  section { border-top: 1px solid var(--rule); padding: 18px 0 20px; }
+  h2 { font-size: 1.38rem; line-height: 1.25; }
+  .section-top { margin-bottom: 10px; }
+  .section-top a { font-size: .94rem; color: var(--muted); }
+  fieldset { min-width: 0; padding: 0; border: none; }
+  legend { float: left; margin: 0 12px 0 0; padding: 0; font-weight: bold; }
+  input { cursor: pointer; margin: 0 5px 0 0; accent-color: #242424; vertical-align: baseline; }
+  label { cursor: pointer; }
+  fieldset, .key, figcaption { font-size: 1rem; }
+  fieldset label { margin-right: 13px; }
+  input:checked + label { text-decoration: underline; text-underline-offset: 3px; }
+  .field { clear: both; padding-top: 14px; }
+  .field + .field { margin-top: 16px; border-top: 1px solid var(--rule); }
+  .field h3 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; margin: 0; font-size: 1.1rem; }
+  .field-id { font-weight: normal; font-size: .96rem; }
+  .gain { margin-left: auto; font-weight: normal; }
+  .maps { display: grid; padding-top: 9px; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; }
+  /* Preserve the scale and panel offsets of the two rows in the original figure. */
+  .map {
+    aspect-ratio: 483/334;
+    background: white url("boundary-map.png") no-repeat var(--x) 50% / 537.47412% auto;
+    outline: 1px solid #bbb;
+  }
+  .field + .field .map { aspect-ratio: 483/319; background-position-y: 80.81428%; }
+  #scores:checked ~ .field .maps, #labels:checked ~ .field .maps { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #scores:checked ~ .field .maps figure:nth-child(-n+2), #labels:checked ~ .field .maps figure:nth-child(n+3) { display: none; }
+  .maps figure:nth-child(1) { --x: 12.16280%; }
+  .maps figure:nth-child(2) { --x: 40.79508%; }
+  .maps figure:nth-child(3) { --x: 69.42735%; }
+  .maps figure:nth-child(4) { --x: 98.05963%; }
+  figcaption { padding-top: 7px; font-weight: 700; line-height: 1.25; }
+  figcaption small { display: block; margin-top: 2px; color: var(--muted); font-size: .92rem; font-weight: 400; }
+  figcaption small span { margin-left: .6rem; }
+  #labels:checked ~ .field .note { display: none; }
+  .map-note { margin-bottom: 7px; }
+  .key { justify-content: flex-start; gap: 3px 20px; margin-top: 6px; }
+  .key b { font-weight: normal; }
+  .key b::before { content: ""; display: inline-block; width: 18px; height: 3px; margin: 0 6px 4px 0; background: var(--teal); }
+  .key b:last-child::before { background: #d45c13; }
+  .note { margin-top: 11px; }
+  .field .note { font-style: italic; font-size: 1.05rem; }
+  .matrix { width: 100%; margin: 15px 0; border-collapse: collapse; font-size: 1.06rem; text-align: right; }
+  .matrix thead { color: #35475a; font-size: .98rem; }
+  .matrix th, .matrix td { padding: 7px 12px; border-bottom: 1px solid var(--edge); }
+  .matrix thead tr:first-child th:first-child, .matrix tbody th { padding-left: 0; text-align: left; }
+  .matrix th[scope="row"] { font-weight: 500; }
+  .matrix th[scope="colgroup"] { text-align: center; background: var(--slate); }
+  .matrix td { width: 14%; }
+  .matrix td:nth-child(2), .matrix td:nth-child(4), .matrix th[scope="colgroup"], .matrix thead tr:last-child th:nth-child(odd) { border-left: 1px solid var(--edge); }
+  .best { background: var(--tint); color: var(--teal); font-weight: 700; }
+  .contrast p { margin-top: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details { margin-top: 14px; }
+  details p { margin: 10px 0; }
+  footer { padding-top: 12px; border-top: 1px solid #777; }
+  /* The numbers occupy their own margin and cannot become part of a copied sentence. */
+  .numbered { position: relative; margin-inline-start: var(--indent); }
+  .numbers {
+    position: absolute; inset: 0 auto 0 auto; right: calc(100% + var(--gap));
+    width: 3ch; color: #606060; font: normal 14px/1 "Times New Roman", Times, serif;
+    pointer-events: none; user-select: none; -webkit-user-select: none;
+  }
+  .numbers i { position: absolute; right: 0; transform: translateY(-50%); font-style: normal; }
+  .numbers i::before { content: attr(data-line); }
+  @media (max-width: 820px) {
+    :root { --indent: 23px; --gap: 10px; }
+    main { width: calc(100% - 32px); padding-top: 14px; }
+    body { font-size: 17px; }
+    .maps { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 12px; }
+    .matrix th, .matrix td { padding: 8px 6px; }
+    .section-top a, summary { margin-inline-start: var(--indent); }
+    .numbers { font-size: 12px; }
+  }
+  @media (max-width: 560px) {
+    nav, footer { font-size: .85rem; gap: 6px 12px; }
+    h2 { font-size: 1.24rem; }
+    .section-top a { font-size: .92rem; }
+    .key, legend, label { font-size: .9rem; }
+    .key { gap: 0 12px; }
+    .key b::before { width: 12px; margin-right: 4px; }
+    fieldset label { margin-right: 6px; line-height: 2.2; }
+    legend { float: none; margin-bottom: 0; }
+    figcaption small span { display: block; margin-left: 0; }
+    .field h3 { font-size: 1rem; }
+    .gain { flex-basis: 100%; margin: 0; }
+    #scores:checked ~ .field .maps, #labels:checked ~ .field .maps { grid-template-columns: minmax(0,1fr); }
+    figcaption { font-size: .95rem; }
+    figcaption small { font-size: .85rem; }
+    .matrix { font-size: clamp(.82rem, 3.7vw, .97rem); }
+    .matrix th, .matrix td { padding: 8px 4px; }
+    .matrix thead { font-size: .82rem; }
+    .matrix th[scope="row"] { overflow-wrap: anywhere; max-width: 32vw; }
+  }
+  @media print {
+    @page { margin: 16mm; }
+    :root { --gap: 10pt; --indent: 0px; }
+    main { width: 100%; padding: 0; }
+    body { font-size: 11pt; }
+    nav, fieldset input, label, legend, .section-top a { display: none; }
+    .field, table, figure, .numbered { break-inside: avoid; }
+    .field .maps { grid-template-columns: repeat(4,minmax(0,1fr)) !important; }
+    .field .maps figure { display: block !important; }
+    .map, .best, .matrix, .key { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .numbers { font-size: 9pt; }
+  }
+#results{margin:16px auto 36px;max-width:860px;line-height:1.57;scroll-margin-top:12px}
+#results:lang(en) [lang=ko],#results:lang(ko) [lang=en]{display:none}
+#results:lang(ko){font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-size:17px;line-height:1.75}
+#results h1{text-align:left;margin:18px 0 12px;font-size:clamp(1.65rem,3.3vw,2.4rem);line-height:1.24}
+#results h2{margin:22px 0 6px;font-size:1.24em;line-height:1.35;text-align:left}
+#results p{margin:8px 0;text-align:left}
+#results strong,#results b{color:#006254}
+#results .switch{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.91em}
+#results button{cursor:pointer;background:white;border:1px solid #9badac;padding:5px 12px;color:#006254;font:inherit}
+#results .score{width:100%;border-collapse:collapse;margin:16px 0;font-size:1em}
+#results .score td,#results .score th{padding:10px 8px;text-align:right;border-bottom:1px solid #b5c9c7}
+#results .score th:first-child{text-align:left;font-weight:normal}
+#results .score td:last-child{font-weight:bold;font-variant-numeric:tabular-nums}
+#results .score tbody tr:last-child{background:#e9f5f1}
+#results .maps{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:10px 0 17px}
+#results .maps h2,#results .maps figcaption{text-align:center;margin:6px 0;line-height:1.4}
+#results .maps img{display:block;width:100%;height:auto}
+#results #diff[aria-pressed=true]{color:white;background:#006254}
+#results summary{cursor:pointer;font-weight:bold}
+#results .small{font-size:.93em;color:#384748}
+@media(max-width:700px){#results .maps{grid-template-columns:1fr;gap:10px}#results .score{font-size:.91em}#results .score td,#results .score th{padding:8px 4px}#results:lang(ko){font-size:16px}#results .switch{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Example navigation">
+    <a href="../../index.html#jetwork">← juxtaposed / Jetwork</a>
+    <span>CosMx, SCP2640</span>
+  </nav>
+<article id="results" lang="en">
+<div class="switch"><a lang="en" href="../../index.html#story">How J began with a map</a><a lang="ko" href="../../index.html?lang=ko#story">지도에서 출발한 J의 발견 과정</a><button type="button" id="dual">한국어</button></div>
+  <h1 lang="en">What does Jetwork v2 add to clustering?</h1>
+  <h1 lang="ko">군집 분석에 Jetwork v2를 더하면 어떻게 달라질까요?</h1>
+  <p lang="en">We ranked the same 11,461 neighboring cell pairs in one ovarian cancer field. Each map shows the top 1,147 pairs. The models agree on 264 of them.</p>
+  <p lang="ko">난소암 조직의 같은 시야에서 이웃 세포 11,461쌍을 두 방법으로 평가했습니다. 각 지도에는 상위 1,147쌍을 그렸고, 두 지도에 공통으로 남은 쌍은 264개입니다.</p>
+<div class="switch"><small>CosMx · SMI_T11_F002 · <span lang="en">3,267 cells</span><span lang="ko">세포 3,267개</span></small><button type="button" id="diff" data-switch aria-pressed="false"><span lang="en">Show changes only</span><span lang="ko">달라진 쌍만 보기</span></button></div>
+<div class="maps">
+<figure><h2><span lang="en">Clustering alone</span><span lang="ko">군집 단독</span></h2><a href="t11-k30.png"><img src="t11-k30.png" data-map="k30" width="1800" height="1200" alt="SMI_T11_F002, Clustering alone"></a>
+<figcaption><strong>AUROC 0.8947</strong><br><span lang="en">34 same-type pairs in the top 10%</span><span lang="ko">상위 10% 중 같은 세포 유형 34쌍</span></figcaption></figure>
+<figure><h2><span lang="en">Clustering + Jetwork v2</span><span lang="ko">군집 + Jetwork v2</span></h2><a href="t11-combined.png"><img src="t11-combined.png" data-map="combined" width="1800" height="1200" alt="SMI_T11_F002, Clustering + Jetwork v2"></a>
+<figcaption><strong>AUROC 0.9180</strong><br><span lang="en">2 same-type pairs in the top 10%</span><span lang="ko">상위 10% 중 같은 세포 유형 2쌍</span></figcaption></figure>
+</div>
+  <p class="small" lang="en"><b style="color:#377d79">Light teal</b> marks cross-type pairs in both maps. <b>Dark teal</b> marks cross-type pairs in only one. <b style="color:#b04409">Orange</b> marks pairs with the same study annotation. Field AUROC uses all 11,461 pairs.</p>
+  <p class="small" lang="ko">서로 다른 세포 유형을 잇는 선 중 <b style="color:#377d79">연한 청록색</b>은 두 지도에 공통이고 <b>진한 청록색</b>은 한쪽에만 있습니다. <b style="color:#b04409">주황색</b>은 원 연구에서 같은 세포 유형으로 분류한 쌍입니다. 시야별 AUROC는 11,461쌍 전체로 계산했습니다.</p>
+  <p lang="en">Clustering scores a pair by the probability that its cells belong to different expression clusters. The combined score gives 25% weight to that rank and 75% to Jetwork v2. Of the 883 pairs that entered the top 10%, 881 crossed cell types. Of the 883 that left, 849 also crossed types.</p>
+  <p lang="ko">군집 단독은 두 세포가 서로 다른 발현 군집에 속할 가능성으로 순위를 매깁니다. 결합 모델은 군집 순위에 25%, Jetwork v2에 75%를 줍니다. 새로 들어온 883쌍 중 881쌍이, 빠진 883쌍 중 849쌍이 서로 다른 세포 유형을 이었습니다.</p>
+  <h2 lang="en">Boundary AUROC rose in 57 of 58 donors</h2>
+  <h2 lang="ko">58명 중 57명에서 경계 AUROC가 올랐습니다</h2>
+<table class="score"><thead><tr><th><span lang="en">Model</span><span lang="ko">모델</span></th><th><span lang="en">Average precision</span><span lang="ko">평균 정밀도</span></th><th>AUROC</th></tr></thead>
+<tbody><tr><th scope="row"><span lang="en">Clustering alone</span><span lang="ko">군집 단독</span></th><td>0.7068</td><td>0.8191</td></tr>
+<tr><th scope="row"><span lang="en">Clustering + Jetwork v2</span><span lang="ko">군집 + Jetwork v2</span></th><td>0.8740</td><td>0.9227</td></tr>
+</tbody></table>
+  <p lang="en">The mean gain over clustering was 0.1036. Jetwork v2 alone averaged 0.8949. We chose the weights in this cohort, so the gain needs independent validation.</p>
+  <p lang="ko">군집 단독 대비 평균 AUROC는 0.1036 올랐습니다. Jetwork v2 단독의 평균은 0.8949였습니다. 이 자료에서 가중치를 선택했으므로 독립 자료에서 재현되는지 확인해야 합니다.</p>
+<div id="versions">
+  <h2 lang="en">Why did Jetwork move from 0.7433 to 0.8439?</h2>
+  <h2 lang="ko">같은 조직에서 Jetwork가 0.7433에서 0.8439로 오른 이유는 무엇일까요?</h2>
+  <p lang="en">Both versions use the same cells, neighbors and 512 genes. Neither uses cell clusters. The difference is how they rank the pairs.</p>
+  <p lang="ko">두 버전은 같은 세포와 이웃 관계, 같은 유전자 512개를 사용합니다. 두 모델 모두 세포 군집을 쓰지 않습니다. 달라진 것은 이웃 쌍에 점수를 매기는 방식입니다.</p>
+<div class="switch"><small>CosMx · SMI_T11_F002 · <span lang="en">3,267 cells</span><span lang="ko">세포 3,267개</span></small><button type="button" id="versions-diff" data-switch aria-pressed="false"><span lang="en">Show changes only</span><span lang="ko">달라진 쌍만 보기</span></button></div>
+<div class="maps">
+<figure><h2><span lang="en">Jetwork v1</span><span lang="ko">Jetwork v1</span></h2><a href="t11-v1.png"><img src="t11-v1.png" data-map="v1" width="1800" height="1200" alt="SMI_T11_F002, Jetwork v1"></a>
+<figcaption><strong>AUROC 0.7433</strong><br><span lang="en">22 same-type pairs in the top 10%</span><span lang="ko">상위 10% 중 같은 세포 유형 22쌍</span></figcaption></figure>
+<figure><h2><span lang="en">Jetwork v2</span><span lang="ko">Jetwork v2</span></h2><a href="t11-v2.png"><img src="t11-v2.png" data-map="v2" width="1800" height="1200" alt="SMI_T11_F002, Jetwork v2"></a>
+<figcaption><strong>AUROC 0.8439</strong><br><span lang="en">20 same-type pairs in the top 10%</span><span lang="ko">상위 10% 중 같은 세포 유형 20쌍</span></figcaption></figure>
+</div>
+<table class="score"><thead><tr><th><span lang="en">Cumulative changes</span><span lang="ko">누적 변경 사항</span></th><th><span lang="en">Field AUROC</span><span lang="ko">시야 AUROC</span></th><th><span lang="en">58-donor mean</span><span lang="ko">58명 평균</span></th></tr></thead>
+<tbody><tr><th scope="row"><span lang="en">v1 uses spatially smoothed expression to score opposing changes.</span><span lang="ko">v1은 공간 평활화한 발현값으로 반대 방향의 변화를 평가합니다.</span></th><td>0.7433</td><td>0.7843</td></tr>
+<tr><th scope="row"><span lang="en">Average the ranks before and after smoothing.</span><span lang="ko">평활화 전후의 순위를 평균합니다.</span></th><td>0.7459</td><td>0.7840</td></tr>
+<tr><th scope="row"><span lang="en">Add a separate coexpression score.</span><span lang="ko">공발현 점수를 별도로 더합니다.</span></th><td>0.8384</td><td>0.8802</td></tr>
+<tr><th scope="row"><span lang="en">v2 adds two scores for gene groups, measuring overall change and opposing changes.</span><span lang="ko">v2는 유전자 그룹의 변화 크기와 그룹 간 반대 방향 변화까지 더합니다.</span></th><td>0.8439</td><td>0.8949</td></tr>
+</tbody></table>
+  <p lang="en">The largest gain in this sequence came from scoring coexpression separately. Even v1 used coexpression to build the network. In v2, it also contributes directly to the ranking. AUROC uses every pair, so the full ranking can improve even when the two maps look similar.</p>
+  <p lang="ko">이 순서에서 가장 큰 상승은 공발현에 별도 점수를 준 단계였습니다. v1에서도 네트워크를 만들 때 공발현을 활용했지만, v2에서는 공발현 순위가 최종 점수에 직접 들어갑니다. 그림으로 본 상위 10%가 비슷해도 전체 순위로 계산하는 AUROC는 달라질 수 있습니다.</p>
+</div>
+  <h2 lang="en">From ranking gene pairs to ranking cell pairs</h2>
+  <h2 lang="ko">유전자 쌍에서 이웃 세포 쌍으로</h2>
+  <p lang="en">Rank gene pairs by decreasing J to find opposing transitions. To locate them in a tissue, Jetwork scores each neighboring cell pair. It averages four ranks covering coexpression, opposing changes, and the corresponding contrasts between groups of genes. Each rank combines raw and spatially smoothed expression.</p>
+  <p lang="ko">같은 척도에서 모든 유전자 쌍의 J를 계산하고 큰 값부터 정렬하면 반대 방향으로 변하는 후보를 찾을 수 있습니다. 그 변화가 나타나는 위치를 찾기 위해 Jetwork는 이웃 세포 쌍마다 공발현과 반대 방향 변화, 그리고 두 관계를 유전자 그룹 단위로 본 결과까지 네 순위를 평균합니다. 각 순위에는 원래 발현값과 이웃을 따라 평활화한 값이 함께 들어갑니다.</p>
+
+  <p lang="en">We fit 30 k-means clusters on expression profiles from the other 57 donors without cell-type labels. A pair ranks higher when its cells are likely to belong to different clusters. Clusters alone scored 0.8191.</p>
+  <p lang="ko">다른 57명의 발현 패턴을 바탕으로 세포 유형 주석 없이 k-means 군집 30개를 만들었습니다. 두 세포가 서로 다른 군집에 속할 가능성이 클수록 경계 점수를 높였습니다. 군집만 사용한 AUROC는 0.8191이었습니다.</p>
+  <h2 lang="en">What does the score measure?</h2>
+  <h2 lang="ko">AUROC는 무엇을 측정했을까요?</h2>
+  <p lang="en">We ranked 1,712,510 neighboring cell pairs from 491,792 cells in 100 CosMx fields. A reference boundary joins two cells with different author annotations. We averaged field AUROCs within each donor, then gave the 58 donors equal weight. This measures boundary ranking. It does not tell us the fraction of individual cells typed correctly.</p>
+  <p lang="ko">CosMx 시야 100개의 세포 491,792개에서 이웃 1,712,510쌍을 평가했습니다. 원 연구에서 서로 다른 세포 유형으로 주석을 단 이웃 쌍을 경계로 정의했습니다. 시야별 AUROC를 환자 안에서 평균한 뒤 58명에게 같은 비중을 줬습니다. 개별 세포의 유형을 맞힌 비율과는 다른 지표입니다.</p>
+  <details><summary><span lang="en">What changed when we replaced negative Pearson correlation with J?</span><span lang="ko">음의 Pearson 상관을 J로 바꾼 효과는?</span></summary>
+  <p lang="en">In the same network, switching from negative Pearson to J raised AUROC from 0.8876 to 0.8949. We fit the network and clusters on 57 donors and scored the remaining donor. We scaled principal components across the cohort for clustering. We explored models and weights on this cohort, so independent validation remains open.</p>
+  <p lang="ko">구조를 맞춘 네트워크에서 음의 Pearson을 J로 바꾸면 0.8876에서 0.8949로 올랐습니다. 57명으로 모델을 학습해 남은 한 명을 평가하는 과정을 반복했습니다. 군집 분석에 쓰는 주성분의 척도는 전체 코호트에서 맞췄습니다. 같은 자료에서 모델과 가중치를 비교해 선택했으므로 독립 검증이 필요합니다.</p></details>
+  <p class="small"><a href="jetwork-v2.csv"><span lang="en">Download the results (CSV)</span><span lang="ko">결과표 내려받기 (CSV)</span></a>　<a href="supplement.html"><span lang="en">Supplementary comparison</span><span lang="ko">부록 비교</span></a>　<a href="#spatial"><span lang="en">Original field maps</span><span lang="ko">기존 시야별 지도</span></a></p>
+</article>
+  <header>
+    <h2>Original Jetwork benchmark in ovarian cancer tissue</h2>
+    <p>We compared the expression gradient and Jetwork as predictors of boundaries between neighboring cells of different types in high-grade serous ovarian cancer. We selected two favorable examples in which Jetwork ranked boundaries more accurately than the gradient. The full analysis included 100 fields from 58 donors.</p>
+  </header>
+  <section aria-labelledby="spatial">
+    <div class="section-top">
+      <h2 id="spatial">Expression gradient and Jetwork in two selected fields</h2>
+      <a href="boundary-map.png">Original figure and legend</a>
+    </div>
+    <div class="map-note">
+      <p>The gradient and Jetwork maps each show the top 10% of edges from that method alone. Average precision (AP) and the area under the receiver operating characteristic curve (AUROC) use the full ranking.</p>
+      <span class="key"><b>Matches reference</b><b>Same-type edge</b></span>
+    </div>
+    <fieldset>
+      <legend>Compare</legend>
+      <input type="radio" name="view" id="all" checked><label for="all">All maps</label>
+      <input type="radio" name="view" id="scores"><label for="scores">Rankings</label>
+      <input type="radio" name="view" id="labels"><label for="labels">References</label>
+      <div class="field" role="group" aria-labelledby="field-01">
+        <h3 id="field-01">Field 01 <span class="field-id">SMI_T13_F018</span> <span class="gain">AP 0.485 → 0.612</span></h3>
+        <div class="maps">
+          <figure>
+            <div class="map" role="img" aria-label="Cell centers colored by the authors’ seven cell types"></div>
+            <figcaption>Author labels<small>One dot per cell</small></figcaption>
+          </figure>
+          <figure>
+            <div class="map" role="img" aria-label="All neighboring edges between different author cell types"></div>
+            <figcaption>Reference<small>31% cross-type edges</small></figcaption>
+          </figure>
+          <figure>
+            <div class="map" role="img" aria-label="Highest-scoring tenth of edges by expression gradient"></div>
+            <figcaption>Gradient<small>AP 0.485 <span>AUROC 0.681</span></small></figcaption>
+          </figure>
+          <figure>
+            <div class="map" role="img" aria-label="Highest-scoring tenth of edges by Jetwork alone"></div>
+            <figcaption>Jetwork v1<small>AP 0.612 <span>AUROC 0.693</span></small></figcaption>
+          </figure>
+        </div>
+        <p class="note">In the first field, the two rankings differ along the diagonal band of cells. Orange edges connect cells of the same annotated type.</p>
+      </div>
+      <div class="field" role="group" aria-labelledby="field-02">
+        <h3 id="field-02">Field 02 <span class="field-id">SMI_T11_F002</span> <span class="gain">AP 0.486 → 0.799</span></h3>
+        <div class="maps">
+          <figure>
+            <div class="map" role="img" aria-label="Cell centers colored by the authors’ seven cell types"></div>
+            <figcaption>Author labels<small>One dot per cell</small></figcaption>
+          </figure>
+          <figure>
+            <div class="map" role="img" aria-label="All neighboring edges between different author cell types"></div>
+            <figcaption>Reference<small>49% cross-type edges</small></figcaption>
+          </figure>
+          <figure>
+            <div class="map" role="img" aria-label="Highest-scoring tenth of edges by expression gradient"></div>
+            <figcaption>Gradient<small>AP 0.486 <span>AUROC 0.502</span></small></figcaption>
+          </figure>
+          <figure>
+            <div class="map" role="img" aria-label="Highest-scoring tenth of edges by Jetwork alone"></div>
+            <figcaption>Jetwork v1<small>AP 0.799 <span>AUROC 0.743</span></small></figcaption>
+          </figure>
+        </div>
+        <p class="note">In the second field, the gradient selects clusters of same-type edges on the right side of the field.</p>
+      </div>
+    </fieldset>
+  </section>
+  <section aria-labelledby="boundary">
+    <div class="section-top">
+      <h2 id="boundary">Boundary classification across 58 donors</h2>
+      <a href="boundary-performance.png">All models and confidence intervals</a>
+    </div>
+    <p class="summary">Adding Jetwork to the gradient raised mean AP from 0.575 to 0.753 under the authors’ labels. Among the original models below, gradient with Jetwork had the highest AP and gradient with coexpression had the highest AUROC.</p>
+    <table class="matrix" aria-label="Mean boundary scores across 58 donors. The highest value in each column is in bold.">
+      <colgroup><col></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+      <thead>
+        <tr><th rowspan="2" scope="col">Model</th><th colspan="2" scope="colgroup">AP</th><th colspan="2" scope="colgroup">AUROC</th></tr>
+        <tr><th scope="col">Author</th><th scope="col">B4</th><th scope="col">Author</th><th scope="col">B4</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Gradient</th><td>0.575</td><td>0.554</td><td>0.710</td><td>0.715</td></tr>
+        <tr><th scope="row">Gradient + Jetwork</th><td class="best">0.753</td><td class="best">0.725</td><td>0.798</td><td>0.795</td></tr>
+        <tr><th scope="row">Gradient + coexpression</th><td>0.699</td><td>0.676</td><td class="best">0.840</td><td class="best">0.835</td></tr>
+      </tbody>
+    </table>
+    <p class="note"><strong>B4</strong> is an alternative annotation from the same cells, using cohort-wide clustering and donor information. It tests label sensitivity, not independent validation. Compare models within each annotation.</p>
+    <details class="methods">
+      <summary>How the benchmark and paired gains were calculated</summary>
+      <p>Each fold held out one donor. The other 57 supplied the 512-gene panel, networks and model fits. An edge on the six-nearest-neighbor graph counts as a boundary when its cell-type labels differ. The two selected fields are near the 50th and 80th percentiles of boundary prevalence. The maps show cell centers, not segmentation masks.</p>
+      <p>We averaged field scores within donors, then weighted donors equally. Adding Jetwork to gradient raised AP by 0.178 (95% interval 0.159–0.197) with author labels and 0.170 (0.150–0.189) with B4. Gains use unrounded scores and 4,000 paired donor bootstrap resamples without refitting.</p>
+    </details>
+  </section>
+  <section aria-labelledby="pairs">
+    <div class="section-top">
+      <h2 id="pairs">Comparison of matched marker pairs</h2>
+      <a href="marker-pair-support.png">All pair scores and sample sizes</a>
+    </div>
+    <p class="summary">The C2e test calls two cell types “touching” when they neighbor each other more often than expected. All methods scored the same eligible marker pairs within each field and comparison.</p>
+    <div class="contrast">
+      <p><strong>Touch vs. same cell type.</strong> Jetwork Q led with near-perfect AUROC: 0.99996 with author labels and 1.00000 with B4.</p>
+      <p><strong>Touch vs. less contact than expected.</strong> Hotspot covariance led at 0.968 (author) and 0.965 (B4), versus 0.362 and 0.323 for Jetwork Q.</p>
+    </div>
+    <p class="note">Jetwork Q assigns each gene pair a fixed score within a fold. Its high touch-vs-same score cannot tell us where those cells make contact.</p>
+  </section>
+  <footer>
+    <span>High-grade serous ovarian cancer · 491,792 cells analyzed</span>
+    <span><a href="https://singlecell.broadinstitute.org/single_cell/study/SCP2640/hgsc-spatial-cohort-discovery-dataset">SCP2640 dataset</a> · <a href="https://www.nature.com/articles/s41590-024-01943-5">Original study</a></span>
+  </footer>
+</main>
+<script>
+(() => {
+  const main = document.querySelector("main");
+  const story = document.getElementById("results"), toggle = document.getElementById("dual");
+  function switchText(ko) {
+    story.lang = ko ? "ko" : "en";
+    toggle.textContent = ko ? "English" : "한국어";
+  }
+  switchText(new URLSearchParams(location.search).get("lang")==="ko");
+  toggle.onclick=()=>switchText(story.lang!=="ko");
+  story.querySelectorAll('[data-switch]').forEach(diff=>{
+  diff.onclick=()=>{
+    const changes=diff.getAttribute('aria-pressed')!=='true';
+    diff.setAttribute('aria-pressed',String(changes));
+    diff.children[0].textContent=changes?'Show all selected pairs':'Show changes only';
+    diff.children[1].textContent=changes?'상위 10% 전체 보기':'달라진 쌍만 보기';
+    diff.parentElement.nextElementSibling.querySelectorAll('img[data-map]').forEach(img=>{
+      img.src=img.parentElement.href='t11-'+img.dataset.map+(changes?'-changes':'')+'.png';
+    });
+  };
+  });
+  const blocks = [...main.querySelectorAll("p, h2")].filter(b=>!b.closest("#results"));
+  // Measure text fragments after wrapping. Bold spans can add duplicate rectangles on the same line.
+  function lineCenters(block) {
+    const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    const box = block.getBoundingClientRect();
+    const threshold = parseFloat(getComputedStyle(block).lineHeight) * .5;
+    const centers = [];
+    for (let text; (text = walker.nextNode());) {
+      if (!text.textContent.trim()) continue;
+      range.selectNodeContents(text);
+      for (const r of range.getClientRects()) {
+        if (!r.width || !r.height) continue;
+        const y = r.top + r.height / 2 - box.top;
+        if (!centers.some(c => Math.abs(y - c) < threshold)) centers.push(y);
+      }
+    }
+    return centers.sort((a, b) => a - b);
+  }
+  function numberLines() {
+    const layout = blocks.map(b => !b.closest("details:not([open])") &&
+      b.getClientRects().length ? lineCenters(b) : []);
+    let line = 1;
+    blocks.forEach((block, index) => {
+      const gutter = block.querySelector(".numbers");
+      const fragment = document.createDocumentFragment();
+      for (const center of layout[index]) {
+        const mark = document.createElement("i");
+        mark.dataset.line = line++;
+        mark.style.top = center + "px";
+        fragment.append(mark);
+      }
+      gutter.replaceChildren(fragment);
+    });
+  }
+  for (const block of blocks) {
+    block.classList.add("numbered");
+    const gutter = document.createElement("span");
+    gutter.className = "numbers";
+    gutter.setAttribute("aria-hidden", "true");
+    block.append(gutter);
+  }
+  numberLines();
+  main.addEventListener("change", numberLines);
+  main.addEventListener("toggle", numberLines, true);
+  window.addEventListener("resize", numberLines);
+  window.addEventListener("beforeprint", numberLines);
+  window.addEventListener("afterprint", numberLines);
+  if (document.fonts) document.fonts.ready.then(numberLines);
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(numberLines);
+    for (const block of blocks) observer.observe(block);
+  }
+})();
+</script>
+</body>
+</html>
