@@ -129,7 +129,7 @@ methods_text <- function(r) {
   sprintf(paste0(
     "Spatial adjacency was defined as %s on %s %s%s. Expression was %s. ",
     "%d genes were analysed (%s). For each of the %s gene pairs, the juxtaposition index J ",
-    "(juxtaposed R package v0.4.0) was computed after %d step(s) of graph smoothing, and two-sided p-values were ",
+    "(juxtaposed R package v0.6.0) was computed after %d step(s) of graph smoothing, and two-sided p-values were ",
     "obtained from the spectral sign-flip null of the tissue graph (normal approximation), with Benjamini-Hochberg correction over all pairs. ",
     "Interfaces were mapped with edge-level J (lazy smoother, 4 steps, ridge 1). Co-localization was scored with regional J ",
     "over graph scales 1, 2, 4, 8 and 16."),
